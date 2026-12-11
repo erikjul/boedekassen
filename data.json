@@ -17,6 +17,24 @@
     "Jul": 6,
     "Hansen": 6
    }
+  },
+  {
+   "id": "g1796964904411",
+   "nightId": "n1796964854618",
+   "ts": 1796964904410,
+   "kind": "makker",
+   "melder": "Jul",
+   "makker": "Tuborg",
+   "level": 11,
+   "type": 0,
+   "diff": -2,
+   "sol": null,
+   "solo": null,
+   "won": false,
+   "charges": {
+    "Jul": 15,
+    "Tuborg": 15
+   }
   }
  ],
  "nights": [
