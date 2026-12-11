@@ -20,7 +20,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .num{font-variant-numeric:tabular-nums lining-nums}
 .wrap{max-width:1120px;margin:0 auto;padding:0 18px 80px}
 [hidden]{display:none!important}
-.viewer #reg,.viewer .ops,.viewer #endNight,.viewer .setacts{display:none!important}.viewer .cols{grid-template-columns:minmax(0,1fr)}.viewer #setform input{pointer-events:none;opacity:.75}
+.viewer #sndBtn,.viewer #reg,.viewer .ops,.viewer #endNight,.viewer .setacts{display:none!important}.viewer .cols{grid-template-columns:minmax(0,1fr)}.viewer #setform input{pointer-events:none;opacity:.75}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -47,6 +47,7 @@ nav a[aria-current="page"]{background:var(--ivory);color:var(--ink)}
     <a href="#tabel" data-nav="tabel">Bødetabel</a>
   </nav>
   <div class="sync" id="sync"><i></i><span>Henter data</span></div>
+  <button class="btn small" id="sndBtn">Lyd: til</button>
   <button class="btn small" id="lockBtn" hidden>Lås op</button>
 </header>
 
@@ -344,8 +345,15 @@ $("reg").addEventListener("click",e=>{
   if(b.id==="cancelEdit"){resetForm();renderReg();return;}
   if(b.id==="submit")submit();
 });
+const SK=LS+"_lyd";let sndOn=true;try{sndOn=localStorage.getItem(SK)!=="0";}catch(e){}
+const snd={w:new Audio("lyd-vundet.mp3"),l:new Audio("lyd-tabt.mp3")};snd.w.preload="auto";snd.l.preload="auto";
+function stopSnd(){let was=false;[snd.w,snd.l].forEach(a=>{if(!a.paused){was=true;a.pause();}try{a.currentTime=0;}catch(e){}});return was;}
+function playSnd(won){stopSnd();if(!sndOn)return;const a=won?snd.w:snd.l;try{const p=a.play();if(p&&p.catch)p.catch(()=>{});}catch(e){}}
+function paintSnd(){$("sndBtn").textContent=sndOn?"Lyd: til":"Lyd: fra";}
+$("sndBtn").addEventListener("click",()=>{if(stopSnd())return;sndOn=!sndOn;try{localStorage.setItem(SK,sndOn?"1":"0");}catch(e){}paintSnd();});
+paintSnd();
 async function submit(){
-  const c=calc(form,cfg);if(!c||busy)return;busy=true;renderReg();
+  const c=calc(form,cfg);if(!c||busy)return;if(!form.editId)playSnd(c.won);busy=true;renderReg();
   try{
     let cur=openNight();
     if(!cur){cur={id:"n"+Date.now(),date:today(),startedAt:Date.now(),endedAt:null};
