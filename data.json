@@ -1,1 +1,31 @@
-{"games":[],"nights":[],"cfg":null}
+{
+ "games": [
+  {
+   "id": "g1796964854618",
+   "nightId": "n1796964854618",
+   "ts": 1796964854618,
+   "kind": "makker",
+   "melder": "Tuborg",
+   "makker": "Asser",
+   "level": 9,
+   "type": 2,
+   "diff": 1,
+   "sol": null,
+   "solo": null,
+   "won": true,
+   "charges": {
+    "Jul": 6,
+    "Hansen": 6
+   }
+  }
+ ],
+ "nights": [
+  {
+   "id": "n1796964854618",
+   "date": "2026-12-11",
+   "startedAt": 1796964854618,
+   "endedAt": null
+  }
+ ],
+ "cfg": null
+}
